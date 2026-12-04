@@ -1,15 +1,22 @@
 #!/usr/bin/env python3
-"""Entry program for news-image-20261204 (make.fun).
+"""Place the finished front page where the grader collects it.
 
-Copies the pre-drawn front page entry.png (built by gen_image.py in this
-repository) to the grader's output directory. Standard library only, no
-network, deterministic: the same bytes are written on every run.
+The picture is drawn before submission by gen_image.py and kept in this
+repository as entry.png. This entrypoint only moves those exact bytes into
+the output directory, so every run writes identical output without any
+network access or third-party package.
 """
-import os
-import shutil
+from os import environ
+from pathlib import Path
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-os.makedirs(OUT, exist_ok=True)
-shutil.copyfile(os.path.join(HERE, "entry.png"),
-                os.path.join(OUT, "entry.png"))
+SOURCE = Path(__file__).resolve().parent / "entry.png"
+TARGET = Path(environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.png"
+
+
+def place_front_page():
+    TARGET.parent.mkdir(parents=True, exist_ok=True)
+    TARGET.write_bytes(SOURCE.read_bytes())
+
+
+if __name__ == "__main__":
+    place_front_page()

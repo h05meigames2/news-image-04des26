@@ -5,11 +5,12 @@ Sums up the world's news of Friday 4 December 2026 as one newspaper front
 page. Pillow only, no network, fully deterministic: the same input always
 produces the same PNG bytes. Run: python3 gen_image.py
 """
-import os
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "entry.png")
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "entry.png"
 
 W, H = 1024, 1024
 PAPER = (246, 241, 229)
@@ -253,8 +254,8 @@ def main():
            font=font(F_SANS, 13), fill=GREY, anchor="ra")
 
     img.save(OUT, "PNG", optimize=True)
-    print("wrote", OUT, os.path.getsize(OUT), "bytes")
+    print("wrote", OUT, OUT.stat().st_size, "bytes")
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
